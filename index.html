@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Ordering and Delivery System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    
+    <h1>Delicious food, delivered fast.</h1>
+    <p class="tagline">Order from the menu &middot; prices in &#8377; (INR)</p>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Main navigation">
+      <button class="nav-link active" type="button" data-page="home-page">Home</button>
+      <button class="nav-link" type="button" data-page="menu-page">Menu</button>
+      <button class="nav-link" type="button" data-page="orders-page">Orders</button>
+    </nav>
+
+    <div class="app-content">
+      <section id="home-page" class="page home-section">
+        <div class="home-copy">
+          <p class="home-eyebrow">FRESH PICKS, FAST DELIVERY</p>
+          <h2>Good food, ready when you are.</h2>
+          <p>Choose your favorites and enjoy a delicious meal delivered fast.</p>
+          <div class="home-actions">
+            <button class="home-button primary" type="button" data-page="menu-page">Browse menu</button>
+            <button class="home-button secondary" type="button" data-page="orders-page">Track order</button>
+          </div>
+        </div>
+        <div class="home-food-grid" role="group" aria-label="Popular dishes">
+          <img class="food-feature" src="/images/pizza.png" alt="Pizza">
+          <img src="/images/burger.png" alt="Burger">
+          <img src="/images/biriyani.png" alt="Biriyani">
+        </div>
+      </section>
+
+      <section id="menu-page" class="page" hidden>
+        <h2>Menu</h2>
+        <!-- Menu: filled in by app.js from GET /api/food -->
+        <div id="menu" class="menu"></div>
+      </section>
+
+      <section id="orders-page" class="page" hidden>
+        <h2>Orders</h2>
+        <div class="orders-layout">
+          <div class="orders-shopping">
+            <section id="cart-section" class="orders-card">
+              <h2>Your cart</h2>
+              <ul id="cart" class="cart"></ul>
+              <p id="cart-total" class="total">Total: &#8377;0.00</p>
+
+              <form id="checkout-form">
+                <h3>Delivery details</h3>
+                <label>Name *
+                  <input id="cust-name" required maxlength="100" placeholder="Your name">
+                </label>
+                <label>Phone
+                  <input id="cust-phone" maxlength="20" placeholder="Optional">
+                </label>
+                <label>Email
+                  <input id="cust-email" type="email" maxlength="255" placeholder="Optional">
+                </label>
+                <label>Address
+                  <textarea id="cust-address" rows="2" maxlength="500" placeholder="Optional"></textarea>
+                </label>
+                <button type="submit" id="place-order">Place order</button>
+              </form>
+            </section>
+
+            <section id="wishlist-section" class="orders-card">
+              <h2>Your wishlist</h2>
+              <ul id="wishlist" class="wishlist"></ul>
+              <p id="wishlist-empty">No saved items yet.</p>
+            </section>
+          </div>
+
+          <section id="lookup-section" class="orders-card">
+            <h2>Track order</h2>
+            <div class="lookup">
+              <input id="lookup-id" type="number" min="1" placeholder="Order ID">
+              <button id="lookup-btn" type="button">Find</button>
+            </div>
+            <pre id="lookup-result"></pre>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <strong>FoodRush</strong>
+        <p class="footer-tagline">Delicious food, delivered fast.</p>
+        <p>Your cravings, our priority. Enjoy your favorites with just a few clicks.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h2>Explore FoodRush</h2>
+        <button class="footer-link" type="button" data-page="home-page">Home</button>
+        <button class="footer-link" type="button" data-page="menu-page">Menu</button>
+        <button class="footer-link" type="button" data-page="orders-page">Orders</button>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© FoodRush. All rights reserved.</span>
+      <span>For a tastier tomorrow, choose FoodRush <span class="footer-heart">♥</span></span>
+    </div>
+  </footer>
+
+  <div id="message" class="message" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

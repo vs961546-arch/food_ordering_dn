@@ -1,0 +1,26 @@
+
+nav{
+    border: 1px solid rgb(243, 172, 19);
+    border-radius: 5px;
+    text-align: center;
+    text-indent: 5em;
+    word-spacing: 2em;
+    position: fixed;
+}
+header{
+    text-align: center;
+    
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    width: 180px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
